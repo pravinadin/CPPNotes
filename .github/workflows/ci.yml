@@ -1,0 +1,37 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relative links and anchors
+        run: python3 tools/check_links.py
+      - name: Navigation is up to date
+        run: python3 tools/update_nav.py --check
+      - name: Code snippets match exercises/
+        run: python3 tools/sync_snippets.py --check
+
+  labs:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cxx: g++-14,     sanitizer: asan }
+          - { cxx: g++-14,     sanitizer: tsan }
+          - { cxx: clang++-18, sanitizer: none }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S exercises -B build -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DSANITIZER=${{ matrix.sanitizer }} -DWERROR=ON
+      - name: Build
+        run: cmake --build build -j
+      - name: Test
+        env:
+          TSAN_OPTIONS: halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1
+        run: ctest --test-dir build --output-on-failure
