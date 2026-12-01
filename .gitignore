@@ -1,0 +1,5 @@
+build*/
+.cache/
+compile_commands.json
+.obsidian/workspace*.json
+.DS_Store

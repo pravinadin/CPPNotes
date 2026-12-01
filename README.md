@@ -1,150 +1,80 @@
-# C++ Notes
+# C++ Notes: a Modern C++ Curriculum for Systems Engineers
 
-Personal C++ study notes, originally maintained in [Obsidian](https://obsidian.md/). Covers classes and OOP, the STL container library, smart pointers, value categories, lambdas, type casting, and general language features — with code examples throughout.
+Study notes, worked examples and **compilable, sanitizer-checked labs** for learning modern C++ (C++20/23),
+organised as a 12-module curriculum. The notes started as Obsidian notes from the
+[Modern C++ video series](https://www.youtube.com/playlist?list=PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L); they have since been
+reorganised, corrected where needed, and extended with a **systems / Linux-kernel lens**: every module maps the C++
+idea onto the kernel C idiom you may already know (`kref` → `shared_ptr`, `net_device_ops` → vtable,
+`smp_store_release` → `memory_order_release`, …).
 
----
+## How to use this repo
 
-## Table of Contents
+1. Follow the modules **in order**. Each module's `README.md` has learning objectives, a reading order, links into
+   the long-form reference guides, a kernel ↔ C++ map, a lab, and self-check questions with hidden answers.
+2. Do the **lab** for each module before moving on. Labs live in [`exercises/`](exercises/), build with CMake, and run
+   under ASan/UBSan or TSan. See [`exercises/README.md`](exercises/README.md).
+3. Use the [12-week roadmap](ROADMAP.md) if you want a schedule, checkpoints and capstone projects.
 
-### Classes & OOP
+## Curriculum
 
-A 33-part series covering C++ classes from fundamentals through advanced patterns.
+| # | Module | Notes | Lab | Highlights |
+|---|--------|:-----:|-----|------------|
+| 00 | [Toolchain, Build Model & Debugging](modules/00-toolchain-and-debugging/README.md) | guide | sanitizer drill | ASan/UBSan/TSan, ODR, build flags |
+| 01 | [Language Fundamentals](modules/01-language-fundamentals/README.md) | 5 | `array_len`, decay | references, `static`, `using` |
+| 02 | [Classes & the Object Model](modules/02-object-model/README.md) | 16 | `Ipv4`/`Prefix` value type | init rules, `explicit`, `const`, `<=>` |
+| 03 | [Value Semantics, Move & Ownership](modules/03-value-semantics-and-ownership/README.md) | 11 | `UniqueFd`, `PacketBuffer` | Rule of 0/3/5, RAII, smart pointers |
+| 04 | [Inheritance & Runtime Polymorphism](modules/04-inheritance-and-polymorphism/README.md) | 10 | `net_device_ops` vs vtable | vptr cost, NVI, `final` |
+| 05 | [Types, Casts & Memory Layout](modules/05-types-casts-and-memory-layout/README.md) | 5 | UB-free IPv4 header parser | padding, strict aliasing, `bit_cast`, `variant` |
+| 06 | [Callables & Lambdas](modules/06-callables-and-lambdas/README.md) | 5 | timer wheel | captures, lifetime, `std::function` |
+| 07 | [Templates & Generic Programming](modules/07-templates-and-generic-programming/README.md) | guide | `Ring<T,N>` with concepts | concepts, folds, `if constexpr` |
+| 08 | [The Standard Library](modules/08-stl/README.md) | 21 | longest-prefix-match table | containers, invalidation, algorithms, ranges |
+| 09 | [Error Handling, `constexpr` & Safety](modules/09-errors-and-compile-time/README.md) | guide | four error strategies | `expected`, `error_code`, exceptions |
+| 10 | [Concurrency & the Memory Model](modules/10-concurrency/README.md) | 8 | 8 TSan-checked programs | `jthread`, stop tokens, latch/barrier/semaphore, atomics, actors |
+| 11 | [Design, Idioms & API Engineering](modules/11-design-and-api/README.md) | 2 + guide | pImpl'd routing library | pImpl, ABI, patterns |
 
-| # | Topic | File |
-|---|-------|------|
-| 1 | Introduction to C++ Classes | [CLASSES-1 (Introduction to C++ class).md](CLASSES-1%20(Introduction%20to%20C%2B%2B%20class).md) |
-| 2 | Default Constructor & Destructor | [CLASSES-2 ( Default Constructor, default destructor).md](CLASSES-2%20(%20Default%20Constructor%2C%20default%20destructor).md) |
-| 3 | Copy Constructor & Copy Assignment | [CLASSES-3 (Copy Constructor, Copy Assignment).md](CLASSES-3%20(Copy%20Constructor%2C%20Copy%20Assignment).md) |
-| 4 | The Rule of Three | [CLASSES-4 ( The Rule of 3).md](CLASSES-4%20(%20The%20Rule%20of%203).md) |
-| 5 | Avoiding Copies (delete, pass by ref) | [CLASSES-5 (Avoiding copies...).md](CLASSES-5%20(Avoiding%20copies(Delete%2C%20copy%20ctor%20and%20pass%20by%20ref).md) |
-| 6 | Operator Overloading | [CLASSES-6-OperatorOverloading.md](CLASSES-6-OperatorOverloading.md) |
-| 7 | Member Initializer Lists | [CLASSES-7-MemberInitializerLists.md](CLASSES-7-MemberInitializerLists.md) |
-| 8 | Structs | [CLASSES-8-Structs.md](CLASSES-8-Structs.md) |
-| 10 | Rule of Five & Reducing Allocations | [CLASSES-10-RuleofFive-ReduceMemAllocations.md](CLASSES-10-RuleofFive-ReduceMemAllocations.md) |
-| 11 | Friend Functions | [CLASSES-11-FriendFunctions.md](CLASSES-11-FriendFunctions.md) |
-| 12 | Explicit Constructors & List Initialization | [CLASSES-12-ExplicitCtorListInitialization.md](CLASSES-12-ExplicitCtorListInitialization.md) |
-| 13 | Introduction to Inheritance | [CLASSES-13 - Introduction to Inheritance.md](CLASSES-13%20-%20Introduction%20to%20Inheritance.md) |
-| 14 | Access Modifiers in Inheritance | [CLASSES-14.md](CLASSES-14.md) |
-| 15 | Inheritance: Calling Different Constructors | [CLASSES-15-InheritanceCallingDifferentConstructors.md](CLASSES-15-InheritanceCallingDifferentConstructors.md) |
-| 16 | Virtual Functions & Dynamic Dispatch | [CLASSES-16- Virtual Functions and Dynamic Dispatch.md](CLASSES-16-%20Virtual%20Functions%20and%20Dynamic%20Dispatch.md) |
-| 17 | Virtual Destructors | [CLASSES-17-Virtual Destructors.md](CLASSES-17-Virtual%20Destructors.md) |
-| 18 | vtable Internals | [CLASSES-18-vtable.md](CLASSES-18-vtable.md) |
-| 19 | Interfaces (Pure Virtual) | [CLASSES-19-Interfaces.md](CLASSES-19-Interfaces.md) |
-| 20 | Multiple Inheritance | [CLASSES-20-MultipleInhertence.md](CLASSES-20-MultipleInhertence.md) |
-| 21 | Const Correctness | [CLASSES-21-ConstCorrectness.md](CLASSES-21-ConstCorrectness.md) |
-| 22 | Curly Brace Initialization | [CLASSES-22-CurlyBraces.md](CLASSES-22-CurlyBraces.md) |
-| 23 | Composition vs Inheritance | [CLASSES-23-Composition (and aggregation) versus Inheritance.md](CLASSES-23-Composition%20(and%20aggregation)%20versus%20Inheritance.md) |
-| 24 | Multiple Inheritance Revisited | [CLASSES-24-Multiple Inheritance Revisited.md](CLASSES-24-Multiple%20Inheritance%20Revisited.md) |
-| 26 | Value Initialization | [CLASSES-26-Value Initialization.md](CLASSES-26-Value%20Initialization.md) |
-| 27 | In-Class Initializers | [CLASSES-27- In-Class Initializer.md](CLASSES-27-%20In-Class%20Initializer.md) |
-| 28 | Delegating Constructors | [CLASSES-28- DelegatingConstructors.md](CLASSES-28-%20DelegatingConstructors.md) |
-| 29 | Class Data Layout | [CLASSES-29-Class Data Layout.md](CLASSES-29-Class%20Data%20Layout.md) |
-| 30 | pImpl Idiom | [CLASSES-30-pIMPL.md](CLASSES-30-pIMPL.md) |
-| 32 | Static Members | [CLASSES-32-StaticMembers.md](CLASSES-32-StaticMembers.md) |
-| 33 | Nested Classes | [CLASSES-33-NestedClasses.md](CLASSES-33-NestedClasses.md) |
+"guide" means the module is taught from the reference guides through a curated reading path; standalone notes can be added over time.
 
-> **Note:** Numbers 9, 25, and 31 are not yet present in this collection.
+## Reference guides (long form)
 
-### STL Containers
+| Guide | Scope |
+|-------|-------|
+| [Modern C++ comprehensive guide](reference/modern-cpp-guide.md) | 193 sections: language, OOP, templates, STL, algorithms, I/O, ranges, safety |
+| [Concurrency guide](reference/concurrency-guide.md) | 19 sections following the concurrency video series |
+| [Design patterns guide](reference/design-patterns-guide.md) | 38 sections: creational, behavioural, structural, ECS, a 60-day plan |
 
-| Topic | File |
-|-------|------|
-| **STL Cheatsheet** (operations grid, complexity table, full examples) | [STL-Cheatsheet.md](STL-Cheatsheet.md) |
-| std::vector | [STD-vector.md](STD-vector.md) |
-| std::list | [STD-list.md](STD-list.md) |
-| std::forward_list | [STD-forwardlist.md](STD-forwardlist.md) |
-| std::deque | [STD-deque.md](STD-deque.md) |
-| std::array | [STD-array.md](STD-array.md) |
-| std::string | [STD-string.md](STD-string.md) |
-| std::string_view | [STD-string-view.md](STD-string-view.md) |
-| std::span | [STD-span.md](STD-span.md) |
-| std::pair | [STD-pair.md](STD-pair.md) |
-| std::stack | [STD-stack.md](STD-stack.md) |
-| std::queue | [STD-queue.md](STD-queue.md) |
-| std::priority_queue | [STD-priority_queue.md](STD-priority_queue.md) |
-| std::map | [STD-map.md](STD-map.md) |
-| std::multimap | [STD-multimap.md](STD-multimap.md) |
-| std::unordered_map | [STD-unordered_map.md](STD-unordered_map.md) |
-| std::unordered_multimap | [STD-unordered_multimap.md](STD-unordered_multimap.md) |
-| std::set | [STD-set.md](STD-set.md) |
-| std::multiset | [STD-multiset.md](STD-multiset.md) |
-| std::unordered_set | [STD-unorderedset.md](STD-unorderedset.md) |
-| std::unordered_multiset | [STD-unordered_multiset.md](STD-unordered_multiset.md) |
+The module READMEs link into these guides section by section, so you rarely need to read them cover to cover.
 
-### Smart Pointers
+## Repository layout
 
-| Topic | File |
-|-------|------|
-| std::unique_ptr | [UniqPtr.md](UniqPtr.md) |
-| std::shared_ptr | [sharedPtr.md](sharedPtr.md) |
-| std::weak_ptr | [weakPtr.md](weakPtr.md) |
+```
+.
+├── README.md                ← you are here
+├── ROADMAP.md               ← 12-week plan, checkpoints, capstones
+├── modules/
+│   └── NN-topic/
+│       ├── README.md        ← objectives, reading order, kernel lens, lab, self-check
+│       └── NN-note.md       ← individual notes (prev/next navigation at top and bottom)
+├── exercises/               ← CMake project: one lab per module, run as tests
+├── reference/               ← the three long-form guides
+├── tools/                   ← link checker, nav generator, snippet sync
+└── .github/workflows/ci.yml ← builds labs (GCC+ASan, GCC+TSan, Clang), checks links
+```
 
-### Value Categories & Move Semantics
+## Conventions
 
-| Topic | File |
-|-------|------|
-| L-values and R-values (overview) | [L-VALUE R-VALUE.md](L-VALUE%20R-VALUE.md) |
-| L-values and R-values (detailed) | [l-value-r-value-detail.md](l-value-r-value-detail.md) |
-| std::move | [move.md](move.md) |
+- ⚠️ **Trainer's correction** / **Trainer's note** call-outs flag places where the original notes were wrong or
+  incomplete (for example padding arithmetic, type punning through `reinterpret_cast` or unions, MMIO without `volatile`).
+- **Kernel lens** call-outs map a concept onto the Linux kernel equivalent.
+- Code blocks in Module 10 are generated from `exercises/` by `tools/sync_snippets.py`, so they always compile.
 
-### Lambdas & Callables
+## Maintaining the repo
 
-| Topic | File |
-|-------|------|
-| Lambdas — Part 1 | [Lambdas1.md](Lambdas1.md) |
-| Lambdas — Part 2 | [Lambdas2.md](Lambdas2.md) |
-| Lambdas — Part 3 | [Lambdas3.md](Lambdas3.md) |
-| Function Pointers | [FunctionPointers.md](FunctionPointers.md) |
-| Functors | [Functors.md](Functors.md) |
+```bash
+python3 tools/update_nav.py      # regenerate prev/next links from each module README's reading order
+python3 tools/sync_snippets.py   # refresh code blocks that mirror exercises/*.cpp
+python3 tools/check_links.py     # verify every relative link and #anchor
+```
 
-### Type System & Casting
-
-| Topic | File |
-|-------|------|
-| static_cast vs dynamic_cast | [StaticVsDynamicCast.md](StaticVsDynamicCast.md) |
-| reinterpret_cast | [ReinterpretCast.md](ReinterpretCast.md) |
-| std::variant | [variant.md](variant.md) |
-| Unions | [unions.md](unions.md) |
-
-### Language Fundamentals
-
-| Topic | File |
-|-------|------|
-| Loops | [loops.md](loops.md) |
-| References | [references.md](references.md) |
-| Static keyword | [static.md](static.md) |
-| Mutable keyword | [mutable.md](mutable.md) |
-| The `this` pointer | [this.md](this.md) |
-| `using` declarations | [using.md](using.md) |
-| Array decay to pointer | [ArrayDecaytoPointer.md](ArrayDecaytoPointer.md) |
-
-### Design & Idioms
-
-| Topic | File |
-|-------|------|
-| API Design | [API-Design.md](API-Design.md) |
-| RAII | [RAII.md](RAII.md) |
-
----
-
-## Suggested Reading Order
-
-If you're working through these notes linearly, a reasonable order is:
-
-1. **Language Fundamentals** — loops, references, static, mutable, this, using
-2. **Classes 1–8** — basic class mechanics, constructors, Rule of Three, structs
-3. **Value Categories & Move** — lvalues/rvalues, std::move
-4. **Classes 10–12** — Rule of Five, friend functions, explicit constructors
-5. **Classes 13–24** — inheritance, virtual functions, vtable, multiple inheritance
-6. **Classes 26–33** — initialization, data layout, pImpl, static members
-7. **Smart Pointers** — unique_ptr, shared_ptr, weak_ptr
-8. **Lambdas & Callables** — function pointers → functors → lambdas
-9. **STL Containers** — start with the cheatsheet, then dive into individual containers
-10. **Type System** — casts, variant, unions
-11. **Design** — RAII, API design, composition vs inheritance
-
----
-
-## About
-
-These are Obsidian markdown notes with `[[wikilink]]` cross-references. They render fine on GitHub but link navigation works best when opened in Obsidian as a vault.
+To add a note: create `modules/NN-topic/NN-name.md` with a `# Title`, add it to that module's README reading-order table,
+then run `update_nav.py`. Links are plain relative Markdown, so they work on GitHub **and** in Obsidian (open the repo
+as a vault; "Use [[Wikilinks]]" can stay off).
