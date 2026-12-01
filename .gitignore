@@ -3,3 +3,4 @@ build*/
 compile_commands.json
 .obsidian/workspace*.json
 .DS_Store
+__pycache__/

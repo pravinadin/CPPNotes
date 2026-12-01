@@ -32,6 +32,12 @@
 
 [§51 Inheritance Introduction](../../reference/modern-cpp-guide.md#51-inheritance-introduction) · [§52 Inheritance Access Levels: `public`, `protected`, `private`](../../reference/modern-cpp-guide.md#52-inheritance-access-levels-public-protected-private) · [§53 Inheritance Constructor Calls](../../reference/modern-cpp-guide.md#53-inheritance-constructor-calls) · [§54 Virtual Functions / Dynamic Dispatch](../../reference/modern-cpp-guide.md#54-virtual-functions--dynamic-dispatch) · [§55 Virtual Destructors](../../reference/modern-cpp-guide.md#55-virtual-destructors) · [§56 The vtable](../../reference/modern-cpp-guide.md#56-the-vtable) · [§57 Pure Virtual Functions / Interfaces](../../reference/modern-cpp-guide.md#57-pure-virtual-functions--interfaces) · [§58 Multiple Inheritance — Caution](../../reference/modern-cpp-guide.md#58-multiple-inheritance--caution) · [§61 Composition vs Inheritance](../../reference/modern-cpp-guide.md#61-composition-vs-inheritance) · [§62 Virtual Inheritance / Diamond Revisited](../../reference/modern-cpp-guide.md#62-virtual-inheritance--diamond-revisited)
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§24 Inheritance](../../reference/modern-cpp-study-guide.md#24-inheritance) · [§25 Virtual Functions, vtables & Dynamic Dispatch](../../reference/modern-cpp-study-guide.md#25-virtual-functions-vtables--dynamic-dispatch) · [§26 Abstract Classes & Interfaces](../../reference/modern-cpp-study-guide.md#26-abstract-classes--interfaces) · [§27 Multiple Inheritance & the Diamond Problem](../../reference/modern-cpp-study-guide.md#27-multiple-inheritance--the-diamond-problem)
+- **Senior Interview & Design Companion (go deeper):** [Part IV: Polymorphism Internals](../../reference/senior-cpp-interview-design-companion.md#part-iv--polymorphism-internals)
+- **C++ Summary (quick recap):** [3. C++ Classes and Object-Oriented Programming (OOP)](../../reference/cpp-summary.md#3-c-classes-and-object-oriented-programming-oop)
+
 ## Kernel / systems lens
 
 | Kernel C | C++ |

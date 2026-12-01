@@ -25,6 +25,11 @@
 
 Also in the main guide: [§67 PIMPL — Pointer to Implementation; API Design](../../reference/modern-cpp-guide.md#67-pimpl--pointer-to-implementation-api-design)
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§28 PIMPL Idiom](../../reference/modern-cpp-study-guide.md#28-pimpl-idiom) · [§59 Performance, Cache, and the Systems Mindset](../../reference/modern-cpp-study-guide.md#59-performance-cache-and-the-systems-mindset) · [§60 Idioms, Pitfalls & Best Practices Cheat Sheet](../../reference/modern-cpp-study-guide.md#60-idioms-pitfalls--best-practices-cheat-sheet)
+- **Senior Interview & Design Companion (go deeper):** [Part VII: Senior Interview Question Bank](../../reference/senior-cpp-interview-design-companion.md#part-vii--senior-interview-question-bank)
+
 ## Kernel / systems lens
 
 - **pImpl ≈ opaque handles.** `struct sock;` forward-declared in a header, with internals only in `.c` files, is the C version. The kernel's user-space ABI rule ("don't break user space") is the strict form of what pImpl gives a shared library.

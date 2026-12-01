@@ -20,6 +20,11 @@
 
 Also: [Perfect forwarding & universal references](../../reference/modern-cpp-guide.md#34-perfect-forwarding--universal-references) (revisit it now).
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§31 Function Templates](../../reference/modern-cpp-study-guide.md#31-function-templates) · [§32 Class Templates](../../reference/modern-cpp-study-guide.md#32-class-templates) · [§33 Template Specialization](../../reference/modern-cpp-study-guide.md#33-template-specialization) · [§34 Variadic Templates & Parameter Packs](../../reference/modern-cpp-study-guide.md#34-variadic-templates--parameter-packs) · [§35 SFINAE, `if constexpr`, and Type Traits](../../reference/modern-cpp-study-guide.md#35-sfinae-if-constexpr-and-type-traits) · [§36 C++20 Concepts](../../reference/modern-cpp-study-guide.md#36-c20-concepts) · [§37 CRTP — Curiously Recurring Template Pattern](../../reference/modern-cpp-study-guide.md#37-crtp--curiously-recurring-template-pattern)
+- **Senior Interview & Design Companion (go deeper):** [Part V: Templates and Metaprogramming](../../reference/senior-cpp-interview-design-companion.md#part-v--templates-and-metaprogramming)
+
 ## Kernel / systems lens
 
 | Kernel macro idiom | C++ template |
