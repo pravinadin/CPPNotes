@@ -48,6 +48,12 @@ Start with the cheatsheet, then the core containers. Treat the rest as a referen
 **Ranges (C++20):** [§172 Ranges Part 1 — Problems They Solve](../../reference/modern-cpp-guide.md#172-ranges-part-1--problems-they-solve) · [§173 Ranges Part 2 — Parts of a Range](../../reference/modern-cpp-guide.md#173-ranges-part-2--parts-of-a-range) · [§174 Views and Adaptors; `ranges::to`](../../reference/modern-cpp-guide.md#174-views-and-adaptors-rangesto)
 **Formatting & I/O:** [§157 `std::format` (C++20)](../../reference/modern-cpp-guide.md#157-stdformat-c20) · [§160 `std::print` (C++23)](../../reference/modern-cpp-guide.md#160-stdprint-c23) · [§167 Binary I/O](../../reference/modern-cpp-guide.md#167-binary-io) · [§168 Serialize and Deserialize a `struct`](../../reference/modern-cpp-guide.md#168-serialize-and-deserialize-a-struct)
 
+## More material
+
+- **Playlist example code:** [`stdarray.cpp`](../../exercises/playlist-examples/stdarray.cpp) · [`string.cpp`](../../exercises/playlist-examples/string.cpp) · [`stdmap.cpp`](../../exercises/playlist-examples/stdmap.cpp) · [`stdumap.cpp`](../../exercises/playlist-examples/stdumap.cpp) (see the [examples index](../../exercises/playlist-examples/README.md) for trainer's notes)
+- **Modern C++ Study Guide (single-file course):** [§38 Containers Overview & Big-O](../../reference/modern-cpp-study-guide.md#38-containers-overview--big-o) · [§39 Sequence Containers](../../reference/modern-cpp-study-guide.md#39-sequence-containers) · [§40 Associative & Unordered Containers](../../reference/modern-cpp-study-guide.md#40-associative--unordered-containers) · [§41 Container Adapters](../../reference/modern-cpp-study-guide.md#41-container-adapters) · [§42 Iterators & Iterator Categories](../../reference/modern-cpp-study-guide.md#42-iterators--iterator-categories) · [§43 Algorithms — "No Raw Loops"](../../reference/modern-cpp-study-guide.md#43-algorithms--no-raw-loops) · [§46 Structured Bindings & `if`/`switch` with Init](../../reference/modern-cpp-study-guide.md#46-structured-bindings--ifswitch-with-init) · [§48 `std::string_view` & `std::span`](../../reference/modern-cpp-study-guide.md#48-stdstring_view--stdspan) · [§50 Ranges (C++20)](../../reference/modern-cpp-study-guide.md#50-ranges-c20) · [§55 File I/O Streams](../../reference/modern-cpp-study-guide.md#55-file-io-streams)
+- **C++ Summary (quick recap):** [4. Standard Template Library (STL)](../../reference/cpp-summary.md#4-standard-template-library-stl)
+
 ## Kernel / systems lens
 
 | Kernel | C++ |

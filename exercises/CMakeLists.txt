@@ -79,3 +79,26 @@ target_include_directories(rib PUBLIC 11-design/include)
 target_link_libraries(rib PRIVATE lab_flags)
 add_lab(lab11_design SOURCES 11-design/test_rib.cpp)
 target_link_libraries(lab11_design PRIVATE rib)
+
+# Playlist example programs (verbatim from the former MikeShahCpp repo).
+# Same sanitizers as the labs, but without the strict warning set or -Werror.
+add_library(example_flags INTERFACE)
+target_link_libraries(example_flags INTERFACE Threads::Threads)
+target_compile_options(example_flags INTERFACE -UNDEBUG)
+if(SANITIZER STREQUAL "asan")
+  target_compile_options(example_flags INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer
+                         -fno-sanitize-recover=undefined)
+  target_link_options(example_flags INTERFACE -fsanitize=address,undefined)
+elseif(SANITIZER STREQUAL "tsan")
+  target_compile_options(example_flags INTERFACE -fsanitize=thread)
+  target_link_options(example_flags INTERFACE -fsanitize=thread)
+endif()
+
+foreach(ex Vector array stdarray string stdmap stdumap uniq shared weak
+           stdthread stdtrylock stdfuture stdasync)
+  add_executable(ex_${ex} playlist-examples/${ex}.cpp)
+  target_link_libraries(ex_${ex} PRIVATE example_flags)
+  if(NOT ex STREQUAL "stdasync")            # stdasync runs ~20 s: build only
+    add_test(NAME ex_${ex} COMMAND ex_${ex})
+  endif()
+endforeach()

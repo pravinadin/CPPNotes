@@ -72,6 +72,7 @@ Pick one. Each one touches every module.
 
 ## After the curriculum
 
+- Interview prep: work through the [Senior Interview & Design Companion](reference/senior-cpp-interview-design-companion.md), especially Part VII, the question bank.
 - *Effective Modern C++* (Meyers); *C++ Concurrency in Action*, 2nd ed. (Williams); *C++ Templates: The Complete Guide*, 2nd ed.
 - The [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), and enable the matching `clang-tidy` checks.
 - *Is Parallel Programming Hard, And, If So, What Can You Do About It?* (McKenney), the bridge between kernel and C++ memory models.

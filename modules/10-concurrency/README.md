@@ -38,6 +38,13 @@ Every code block in these notes is pulled from [`exercises/10-concurrency/`](../
 The [concurrency guide](../../reference/concurrency-guide.md) follows the video series episode by episode and is a good
 second pass: [§3 First Thread with `std::thread`](../../reference/concurrency-guide.md#3-first-thread-with-stdthread) · [§6 `std::jthread` — RAII Threads (C++20)](../../reference/concurrency-guide.md#6-stdjthread--raii-threads-c20) · [§8 `std::mutex` and Critical Sections](../../reference/concurrency-guide.md#8-stdmutex-and-critical-sections) · [§9 `std::lock_guard` — RAII for Locks](../../reference/concurrency-guide.md#9-stdlock_guard--raii-for-locks) · [§11 Deadlock and How to Avoid It](../../reference/concurrency-guide.md#11-deadlock-and-how-to-avoid-it) · [§12 Condition Variables and `std::unique_lock`](../../reference/concurrency-guide.md#12-condition-variables-and-stdunique_lock) · [§13 `std::atomic` — Lock-Free Shared Values](../../reference/concurrency-guide.md#13-stdatomic--lock-free-shared-values) · [§14 `std::async` and `std::future` — Tasks, Not Threads](../../reference/concurrency-guide.md#14-stdasync-and-stdfuture--tasks-not-threads) · [§16 ThreadSanitizer (TSan) — Catching Data Races](../../reference/concurrency-guide.md#16-threadsanitizer-tsan--catching-data-races) · [§18 Idioms, Pitfalls & Best Practices Cheat Sheet](../../reference/concurrency-guide.md#18-idioms-pitfalls--best-practices-cheat-sheet)
 
+## More material
+
+- **Playlist example code:** [`stdthread.cpp`](../../exercises/playlist-examples/stdthread.cpp) · [`stdtrylock.cpp`](../../exercises/playlist-examples/stdtrylock.cpp) · [`stdasync.cpp`](../../exercises/playlist-examples/stdasync.cpp) · [`stdfuture.cpp`](../../exercises/playlist-examples/stdfuture.cpp) (see the [examples index](../../exercises/playlist-examples/README.md) for trainer's notes)
+- **Modern C++ Study Guide (single-file course):** [§56 Concurrency: Threads, Mutexes, Atomics](../../reference/modern-cpp-study-guide.md#56-concurrency-threads-mutexes-atomics)
+- **Senior Interview & Design Companion (go deeper):** [Part VI: Concurrency at Depth](../../reference/senior-cpp-interview-design-companion.md#part-vi--concurrency-at-depth)
+- **Related repo:** *Inside the Linux Kernel* (SystemProgramming, private repo) covers what sits under these primitives: [ch. 7 Threads & futexes](https://github.com/pravinadin/SystemProgramming/blob/main/book/07-threads-and-futexes.md), [ch. 4 epoll, io_uring & block I/O](https://github.com/pravinadin/SystemProgramming/blob/main/book/04-epoll-io-uring-block.md), [ch. 11 Time & timers](https://github.com/pravinadin/SystemProgramming/blob/main/book/11-time-and-timers.md).
+
 ## The toolkit, top-down
 
 ```

@@ -45,5 +45,6 @@ cmake --build build-tsan -j && ctest --test-dir build-tsan -R conc_ --output-on-
 | `09-errors/` | 09 | `lab09_errors` (C++23) |
 | `10-concurrency/` | 10 | `conc_amdahl`, `conc_jthread_cancellation`, `conc_locks`, `conc_condition_variable`, `conc_latch_barrier_semaphore`, `conc_futures`, `conc_atomics`, `conc_message_passing` |
 | `11-design/` | 11 | `rib` (library) + `lab11_design` |
+| `playlist-examples/` | 02, 03, 08, 10 | `ex_*`: 13 small programs from the video series, kept verbatim (see its [README](playlist-examples/README.md)); built with sanitizers but relaxed warnings |
 
 Module 10's notes embed these sources verbatim. After editing a `.cpp` there, run `python3 tools/sync_snippets.py`.

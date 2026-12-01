@@ -41,8 +41,11 @@ idea onto the kernel C idiom you may already know (`kref` → `shared_ptr`, `net
 | [Modern C++ comprehensive guide](reference/modern-cpp-guide.md) | 193 sections: language, OOP, templates, STL, algorithms, I/O, ranges, safety |
 | [Concurrency guide](reference/concurrency-guide.md) | 19 sections following the concurrency video series |
 | [Design patterns guide](reference/design-patterns-guide.md) | 38 sections: creational, behavioural, structural, ECS, a 60-day plan |
+| [Modern C++ Study Guide](reference/modern-cpp-study-guide.md) | 60 sections in one file: a compact course over the same playlist, adding CRTP, modules and coroutines |
+| [Senior Interview & Design Companion](reference/senior-cpp-interview-design-companion.md) | Depth over breadth: object model, special members, smart-pointer and vtable internals, templates, concurrency, plus an interview question bank |
+| [C++ Summary](reference/cpp-summary.md) | A short recap of fundamentals, memory, OOP and the STL |
 
-The module READMEs link into these guides section by section, so you rarely need to read them cover to cover.
+The module READMEs link into these guides section by section (under **More material**), so you rarely need to read them cover to cover.
 
 ## Repository layout
 
@@ -55,10 +58,30 @@ The module READMEs link into these guides section by section, so you rarely need
 │       ├── README.md        ← objectives, reading order, kernel lens, lab, self-check
 │       └── NN-note.md       ← individual notes (prev/next navigation at top and bottom)
 ├── exercises/               ← CMake project: one lab per module, run as tests
-├── reference/               ← the three long-form guides
-├── tools/                   ← link checker, nav generator, snippet sync
+│   └── playlist-examples/   ← small programs from the video series (formerly the MikeShahCpp repo)
+├── reference/               ← the long-form guides and companions
+├── tools/                   ← link checker, nav generator, snippet sync, playlist transcript downloader
 └── .github/workflows/ci.yml ← builds labs (GCC+ASan, GCC+TSan, Clang), checks links
 ```
+
+## Related repositories & further resources
+
+**Your other repositories** (separate on purpose, linked from the relevant modules):
+
+| Repo | What it is | Where it connects |
+|------|------------|-------------------|
+| [SystemProgramming](https://github.com/pravinadin/SystemProgramming) | *Inside the Linux Kernel*: 11 chapters plus C example programs | Module 10 (threads & futexes, epoll/io_uring, timers); Modules 01/05 (kernel C idioms appendix) |
+| [gdbMCP](https://github.com/pravinadin/gdbMCP) | MCP server for gdb post-mortem core-file diagnostics | Module 00 (debugging) |
+| [meta-interview-prep](https://github.com/pravinadin/meta-interview-prep), [InterviewPrep](https://github.com/pravinadin/InterviewPrep) | Interview preparation, including C++ LeetCode solutions | After the curriculum, alongside the [Senior Interview & Design Companion](reference/senior-cpp-interview-design-companion.md) |
+
+**Community resources** (upstream projects; your forks of them are mirrors):
+
+- [fffaraz/awesome-cpp](https://github.com/fffaraz/awesome-cpp): curated list of C++ libraries and tools
+- [yuchdev/CppBooks](https://github.com/yuchdev/CppBooks): C++ book list
+- [ErdemOzgen/Cpp-Learning-Archive](https://github.com/ErdemOzgen/Cpp-Learning-Archive): C++ learning resources
+- [pllk/cphb](https://github.com/pllk/cphb): *Competitive Programmer's Handbook*
+- [ljeng/cheat-sheet](https://github.com/ljeng/cheat-sheet): software-engineering knowledge base
+- [modern-cpp-features](https://github.com/pravinadin/modern-cpp-features) (your fork): cheat sheet of C++11–C++20 language and library features
 
 ## Conventions
 

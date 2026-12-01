@@ -26,6 +26,10 @@
 
 [§19 Function Pointers, `typedef`, `std::function`](../../reference/modern-cpp-guide.md#19-function-pointers-typedef-stdfunction) · [§20 Functors — Function Objects with State](../../reference/modern-cpp-guide.md#20-functors--function-objects-with-state) · [§90 Lambdas Part 1 — Closures](../../reference/modern-cpp-guide.md#90-lambdas-part-1--closures) · [§91 Lambdas Part 2 — The Capture](../../reference/modern-cpp-guide.md#91-lambdas-part-2--the-capture) · [§92 Lambdas Part 3 — Capturing `this`](../../reference/modern-cpp-guide.md#92-lambdas-part-3--capturing-this)
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§44 Lambdas & Closures](../../reference/modern-cpp-study-guide.md#44-lambdas--closures) · [§45 Function Objects, `std::function`, `std::bind`](../../reference/modern-cpp-study-guide.md#45-function-objects-stdfunction-stdbind)
+
 ## Kernel / systems lens
 
 - `timer_setup(&t, cb, 0)` + `from_timer(priv, t, timer)` ≈ a lambda capturing `priv`. The C version recovers the context with `container_of`; the lambda simply has it.

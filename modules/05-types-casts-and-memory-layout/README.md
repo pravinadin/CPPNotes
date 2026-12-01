@@ -26,6 +26,11 @@
 
 [§66 Class Data Layout (Optimizing for Size)](../../reference/modern-cpp-guide.md#66-class-data-layout-optimizing-for-size) · [§78 Casting Overview](../../reference/modern-cpp-guide.md#78-casting-overview) · [§79 Casting — What Could Go Wrong](../../reference/modern-cpp-guide.md#79-casting--what-could-go-wrong) · [§81 `static_cast` and `dynamic_cast`](../../reference/modern-cpp-guide.md#81-static_cast-and-dynamic_cast) · [§82 `reinterpret_cast`](../../reference/modern-cpp-guide.md#82-reinterpret_cast) · [§83 Type Punning](../../reference/modern-cpp-guide.md#83-type-punning) · [§84 `std::bit_cast` (C++20)](../../reference/modern-cpp-guide.md#84-stdbit_cast-c20) · [§85 Print a Double in Binary (Exercise)](../../reference/modern-cpp-guide.md#85-print-a-double-in-binary-exercise) · [§121 `union`s](../../reference/modern-cpp-guide.md#121-unions) · [§122 `std::variant`](../../reference/modern-cpp-guide.md#122-stdvariant)
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§29 Casts](../../reference/modern-cpp-study-guide.md#29-casts) · [§30 Unions & `std::variant`](../../reference/modern-cpp-study-guide.md#30-unions--stdvariant)
+- **Related repo:** *Inside the Linux Kernel*, appendix A: [Kernel C idioms](https://github.com/pravinadin/SystemProgramming/blob/main/book/A-kernel-c-idioms.md) (SystemProgramming, private repo).
+
 ## Kernel / systems lens
 
 | Kernel habit | Portable C++ |

@@ -33,6 +33,11 @@ g++ -std=c++20 -O1 -g -fsanitize=thread  main.cpp
 -O2 -D_FORTIFY_SOURCE=3 -D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection
 ```
 
+## More material
+
+- **Modern C++ Study Guide (single-file course):** [§1 Toolchain & Compilation Model](../../reference/modern-cpp-study-guide.md#1-toolchain--compilation-model) · [§10 Preprocessor & `std::source_location`](../../reference/modern-cpp-study-guide.md#10-preprocessor--stdsource_location) · [§58 Header vs Implementation Files](../../reference/modern-cpp-study-guide.md#58-header-vs-implementation-files)
+- **Related repo:** [gdbMCP](https://github.com/pravinadin/gdbMCP) is your MCP server for gdb post-mortem core-file diagnostics. Use it alongside the gdb material here (private repo).
+
 ## Kernel / systems lens
 
 | You know (kernel) | C++ user-space equivalent |
